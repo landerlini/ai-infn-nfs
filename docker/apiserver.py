@@ -166,7 +166,7 @@ def health_check():
 
 @app.get("/ensure-user", response_class=JSONResponse)
 async def ensure_user(name: str, groups: Optional[str] = None, tenancy: Optional[str] = None, _: str = Depends(authadmin)):
-    groups = [g for g in groups.split(' ') if g not in ['', ' ']]
+    groups = [g for g in groups.split('+') if g not in ['', ' ']]
     uid = str(hash_user(name))
     gid = str(hash_user(name))
     basedir = os.path.join(BASEDIR, tenancy) if tenancy else BASEDIR
